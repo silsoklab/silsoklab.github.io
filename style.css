@@ -12,8 +12,11 @@
   --pill-fg: #1e4c3f;
   --badge-bg: #1e4c3f;
   --badge-fg: #f7f3e7;
-  --btn-bg: #1e4c3f;
-  --btn-fg: #fbf8ef;
+  --cta-bg: #e86a17;
+  --cta-bg-hover: #cf5b0f;
+  --cta-fg: #1f0f02;
+  --cta-shadow: 0 2px 8px rgba(196, 84, 10, 0.28);
+  --thumb-bg: #f1ecdf;
   --ring: rgba(30, 76, 63, 0.28);
   --shadow: 0 1px 2px rgba(22, 33, 28, 0.05), 0 6px 16px rgba(22, 33, 28, 0.04);
   color-scheme: light dark;
@@ -34,8 +37,11 @@
     --pill-fg: #cfe6da;
     --badge-bg: #2f6e5b;
     --badge-fg: #f7f3e7;
-    --btn-bg: #2f6e5b;
-    --btn-fg: #fbf8ef;
+    --cta-bg: #e86a17;
+    --cta-bg-hover: #cf5b0f;
+    --cta-fg: #1f0f02;
+    --cta-shadow: 0 2px 10px rgba(232, 106, 23, 0.32);
+    --thumb-bg: #1c3a30;
     --ring: rgba(120, 190, 165, 0.35);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
   }
@@ -160,9 +166,14 @@ h1 {
   gap: 8px;
   overflow-x: auto;
   margin: 14px -16px 0;
-  padding: 2px 16px 4px;
+  padding: 2px 28px 4px 16px;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
+}
+
+.chips.fade-right {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent 100%);
 }
 
 .chips::-webkit-scrollbar { display: none; }
@@ -219,11 +230,30 @@ a:focus-visible {
   box-shadow: var(--shadow);
 }
 
+.card-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.thumb {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  object-fit: cover;
+  display: block;
+  background: var(--thumb-bg);
+  border: 1px solid var(--border);
+}
+
+.card-body { flex: 1; min-width: 0; }
+
 .card-top {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 9px;
+  margin-bottom: 6px;
 }
 
 .no {
@@ -244,14 +274,6 @@ a:focus-visible {
   border-radius: 999px;
   background: var(--pill-bg);
   color: var(--pill-fg);
-}
-
-.date {
-  margin-left: auto;
-  font-size: 12px;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
 }
 
 .title {
@@ -307,13 +329,17 @@ a:focus-visible {
 
 .btn-primary {
   flex: 1;
-  background: var(--btn-bg);
-  color: var(--btn-fg);
+  background: var(--cta-bg);
+  color: var(--cta-fg);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  box-shadow: var(--cta-shadow);
+  transition: transform 0.08s, background-color 0.15s;
 }
 
 .btn-primary:active,
 .btn-sub:active { transform: scale(0.98); }
-.btn-primary:hover { filter: brightness(1.08); }
+.btn-primary:hover { background: var(--cta-bg-hover); }
 
 .btn-sub {
   padding: 0 14px;

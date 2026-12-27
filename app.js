@@ -30,9 +30,13 @@
     return typeof u === 'string' && /^https?:\/\//i.test(u) ? u : '#';
   }
 
-  function fmtDate(d) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || '');
-    return m ? m[1] + '.' + m[2] + '.' + m[3] : (d || '');
+  function safeThumb(t) {
+    if (typeof t !== 'string') return '';
+    var s = t.trim();
+    if (!s) return '';
+    if (/^https?:\/\//i.test(s)) return s;
+    if (s.indexOf('..') !== -1 || s.charAt(0) === '/') return '';
+    return /^[\w][\w./-]*$/.test(s) ? './' + s : '';
   }
 
   function categoriesOf(products) {
@@ -72,7 +76,17 @@
     return variants.some(function (v) { return hay.indexOf(v) !== -1; });
   }
 
+  function updateChipsFade() {
+    var overflow = $chips.scrollWidth - $chips.clientWidth;
+    var atEnd = $chips.scrollLeft >= overflow - 2;
+    $chips.classList.toggle('fade-right', overflow > 4 && !atEnd);
+  }
+
+  $chips.addEventListener('scroll', updateChipsFade, { passive: true });
+  window.addEventListener('resize', updateChipsFade);
+
   function renderChips() {
+    var prevScroll = $chips.scrollLeft;
     var cats = [ALL].concat(categoriesOf(state.products));
     $chips.innerHTML = '';
     cats.forEach(function (c) {
@@ -88,23 +102,31 @@
       });
       $chips.appendChild(b);
     });
+    $chips.scrollLeft = prevScroll;
+    updateChipsFade();
+    if (window.requestAnimationFrame) window.requestAnimationFrame(updateChipsFade);
   }
 
   function cardHtml(p) {
     var no = pad2(p.no);
     var note = p.priceNote ? ' <span class="price-note">' + esc(p.priceNote) + '</span>' : '';
+    var thumb = safeThumb(p.thumb);
     return '' +
       '<article class="card" data-no="' + esc(p.no) + '">' +
-        '<div class="card-top">' +
-          '<span class="no">#' + esc(no) + '</span>' +
-          '<span class="cat">' + esc(p.category || '') + '</span>' +
-          '<span class="date">' + esc(fmtDate(p.date)) + '</span>' +
+        '<div class="card-row">' +
+          (thumb ? '<img class="thumb" src="' + esc(thumb) + '" alt="" width="64" height="64" loading="lazy" decoding="async">' : '') +
+          '<div class="card-body">' +
+            '<div class="card-top">' +
+              '<span class="no">#' + esc(no) + '</span>' +
+              '<span class="cat">' + esc(p.category || '') + '</span>' +
+            '</div>' +
+            '<h2 class="title">' + esc(p.title) + '</h2>' +
+            (p.price ? '<p class="price-line">참고가 <strong>' + esc(p.price) + '</strong>' + note + '</p>' : '') +
+          '</div>' +
         '</div>' +
-        '<h2 class="title">' + esc(p.title) + '</h2>' +
-        (p.price ? '<p class="price-line">참고가 <strong>' + esc(p.price) + '</strong>' + note + '</p>' : '') +
         '<div class="actions">' +
           '<a class="btn-primary" href="' + esc(safeUrl(p.coupang)) + '" target="_blank" rel="noopener noreferrer sponsored">' +
-            '쿠팡에서 보기' +
+            '쿠팡에서 가격 보기' +
             '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
           '</a>' +
           '<a class="btn-sub" href="' + esc(safeUrl(p.shorts)) + '" target="_blank" rel="noopener noreferrer">' +
