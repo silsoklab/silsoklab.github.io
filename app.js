@@ -173,6 +173,11 @@
     }
   }
 
+  window.addEventListener('hashchange', function () {
+    if (!state.products.length) return;
+    applyInitialHash();
+  });
+
   fetch('./products.json', { cache: 'no-cache' })
     .then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
