@@ -15,7 +15,7 @@
 | `style.css` | 화이트/다크 자동 대응 스타일 (`max-width: 520px`) |
 | `app.js` | `products.json` 로드 · 실시간 검색 · 카테고리 필터 |
 | `products.json` | **상품 데이터 (이 파일만 고치면 됩니다)** |
-| `thumbs/` | 카드 좌측 64×64 썸네일 (`01.jpg`~`09.jpg`, 160×160 정사각형 JPEG) |
+| `thumbs/` | 카드 좌측 64×64 썸네일 (`01.jpg`~`10.jpg`, 160×160 정사각형 JPEG) |
 | `favicon.ico` / `favicon-48x48.png` / `apple-touch-icon.png` | 로고(`logo.png`) 기반 파비콘 (16·32·48 ICO / 48 PNG / 180 애플 터치) |
 | `logo.png` | 채널 프로필 로고 (페이지 상단 표시) |
 | `og.png` | 카카오톡·SNS 공유 미리보기 이미지 (1200×630) |
