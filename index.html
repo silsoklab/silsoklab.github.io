@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>실속연구실 — 쇼츠 속 생활 꿀템 모음</title>
+  <meta name="description" content="실속연구실 쇼핑 쇼츠에 소개된 생활 꿀템 링크를 번호별로 한눈에 모아 봤어요. 광고 없이 간단하게 찾아보세요.">
+  <meta name="theme-color" content="#1e4c3f" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1b17" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="실속연구실">
+  <meta property="og:title" content="실속연구실 — 쇼츠 속 생활 꿀템 모음">
+  <meta property="og:description" content="쇼츠에서 소개한 생활 꿀템을 번호별로 한눈에. 번호·상품명·키워드로 바로 찾아보세요.">
+  <meta property="og:url" content="https://sinsun-hub.github.io/">
+  <meta property="og:image" content="https://sinsun-hub.github.io/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="실속연구실 — 쇼츠 속 생활 꿀템 모음">
+  <meta name="twitter:description" content="쇼츠에서 소개한 생활 꿀템을 번호별로 한눈에.">
+  <meta name="twitter:image" content="https://sinsun-hub.github.io/og.png">
+
+  <link rel="icon" type="image/png" href="./logo.png">
+  <link rel="apple-touch-icon" href="./logo.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <img class="logo" src="./logo.png" alt="실속연구실 로고" width="52" height="52">
+      <div class="top-text">
+        <h1>실속연구실</h1>
+        <p class="tagline">쇼츠 속 생활 꿀템 모음</p>
+      </div>
+    </header>
+
+    <div class="search" role="search">
+      <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+        <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off"
+             placeholder="번호나 상품명 검색 (예: 09, 양배추, 겨울)"
+             aria-label="번호나 상품명 검색" aria-controls="list">
+      <button id="clear" class="clear" type="button" aria-label="검색어 지우기" hidden>×</button>
+    </div>
+
+    <nav id="chips" class="chips" aria-label="카테고리"></nav>
+
+    <p id="count" class="count" aria-live="polite"></p>
+
+    <section id="list" class="list" aria-label="상품 목록"></section>
+
+    <div id="empty" class="empty" hidden>
+      <p class="empty-title">검색 결과가 없어요</p>
+      <p class="empty-sub">다른 번호나 상품명으로 찾아보세요.</p>
+      <button id="reset" class="btn-ghost" type="button">전체 보기</button>
+    </div>
+
+    <div id="error" class="empty" hidden>
+      <p class="empty-title">목록을 불러오지 못했어요</p>
+      <p class="empty-sub">잠시 후 새로고침해 주세요.</p>
+    </div>
+
+    <footer class="foot">
+      <div class="foot-links">
+        <a class="btn-outline" href="https://silsoklab.tistory.com" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 5h16v14H4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 9h10M7 13h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          실속연구실 블로그
+        </a>
+        <a class="btn-outline" href="https://www.youtube.com/@silsoklab" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>
+          @silsoklab
+        </a>
+      </div>
+      <p class="notice">※ 이 페이지의 쿠팡 파트너스 링크를 통해 구매 시 일정액의 수수료를 제공받습니다. 가격·재고는 변동될 수 있습니다.</p>
+      <p class="notice subtle">참고가는 쇼츠 제작 시점 기준입니다.</p>
+    </footer>
+  </main>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

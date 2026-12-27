@@ -1,0 +1,55 @@
+# 실속연구실 — 쇼츠 속 생활 꿀템 모음
+
+유튜브 `실속연구실(@silsoklab)` 쇼핑 쇼츠에 소개된 상품을 번호별로 모아 보는 정적 링크 페이지입니다.
+
+- 라이브: https://sinsun-hub.github.io/
+- 저장소: https://github.com/sinsun-hub/sinsun-hub.github.io
+- 광고·워터마크·트래킹·외부 CDN 0 (순수 HTML/CSS/JS, 시스템 폰트)
+- GitHub Pages (main 브랜치 `/` 루트) 자동 배포
+
+## 파일 구성
+
+| 파일 | 역할 |
+| --- | --- |
+| `index.html` | 페이지 뼈대 · OG 메타태그 |
+| `style.css` | 화이트/다크 자동 대응 스타일 (`max-width: 520px`) |
+| `app.js` | `products.json` 로드 · 실시간 검색 · 카테고리 필터 |
+| `products.json` | **상품 데이터 (이 파일만 고치면 됩니다)** |
+| `logo.png` | 채널 프로필 로고 (파비콘 겸용) |
+| `og.png` | 카카오톡·SNS 공유 미리보기 이미지 (1200×630) |
+
+## 새 상품 1개 추가하는 방법 (1줄 절차)
+
+1. `products.json` 맨 위에 객체 1개를 추가합니다. `no`는 지금 가장 큰 번호 + 1로 합니다.
+
+```json
+{
+  "no": 10,
+  "date": "2026-12-28",
+  "category": "주방",
+  "title": "상품명 그대로",
+  "price": "9,900원",
+  "priceNote": "",
+  "tags": ["키워드1", "키워드2"],
+  "coupang": "https://link.coupang.com/a/XXXX",
+  "shorts": "https://youtube.com/shorts/YYYY"
+}
+```
+
+2. 커밋 후 `main`에 push → 1~2분 뒤 https://sinsun-hub.github.io/ 에 자동 반영.
+
+메모
+- `no` 기준 내림차순으로 자동 정렬되므로 위치는 상관없지만, 맨 위에 넣는 게 보기 편합니다.
+- `category`는 `주방` / `생활` / `겨울` / `차량` / `반려동물` 중에서 쓰고, 새 카테고리를 쓰면 필터 칩이 자동으로 생깁니다.
+- `priceNote`는 `"2개 기준"`처럼 가격 옆에 작게 붙는 각주입니다. 없으면 빈 문자열 `""`.
+- `#10`처럼 번호가 붙은 주소(https://sinsun-hub.github.io/#10)로 들어오면 해당 상품이 바로 검색됩니다.
+
+## 로컬 미리보기
+
+```bash
+cd work/silsoklab-links
+python3 -m http.server 8765
+# http://localhost:8765/
+```
+
+`index.html`을 파일로 바로 열면 브라우저 보안 정책 때문에 `products.json` fetch가 막힙니다. 반드시 로컬 서버로 확인하세요.
