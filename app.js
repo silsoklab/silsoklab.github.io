@@ -4,6 +4,11 @@
   var CATEGORY_ORDER = ['주방', '생활', '겨울', '차량', '반려동물'];
   var ALL = '전체';
 
+  // 조용한 클릭 집계 (Abacus 공개 카운터 · 광고/비용 없음 · 화면에 표시하지 않음)
+  // 총합 키: c-01 ~ c-NN / 날짜별 키: d-YYYYMMDD-c-NN (한국 시간 날짜)
+  var CLICK_API = 'https://abacus.jasoncameron.dev';
+  var CLICK_NS = 'silsoklab-hub-7m3x9q2v';
+
   var state = { products: [], category: ALL, query: '' };
 
   var $q = document.getElementById('q');
@@ -28,6 +33,39 @@
 
   function safeUrl(u) {
     return typeof u === 'string' && /^https?:\/\//i.test(u) ? u : '#';
+  }
+
+  function kstDateKey(nowMs) {
+    var d = new Date((nowMs || Date.now()) + 9 * 60 * 60 * 1000);
+    return String(d.getUTCFullYear()) + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate());
+  }
+
+  function pingCounter(key) {
+    var url = CLICK_API + '/hit/' + CLICK_NS + '/' + encodeURIComponent(key);
+    try {
+      if (window.fetch) {
+        window.fetch(url, {
+          method: 'GET',
+          mode: 'cors',
+          credentials: 'omit',
+          cache: 'no-store',
+          keepalive: true
+        }).catch(function () {});
+      } else {
+        var img = new Image();
+        img.src = url;
+      }
+    } catch (e) {
+      // 집계 실패는 조용히 무시 — 링크 이동에는 절대 영향을 주지 않음
+    }
+  }
+
+  function trackProductClick(no) {
+    var n = Number(no);
+    if (!isFinite(n) || n < 1 || n > 999) return;
+    var nn = pad2(n);
+    pingCounter('c-' + nn);
+    pingCounter('d-' + kstDateKey() + '-c-' + nn);
   }
 
   function safeThumb(t) {
@@ -184,6 +222,22 @@
     setQuery('');
     $q.focus();
   });
+
+  // 상품 카드의 '쿠팡에서 가격 보기' 클릭을 백그라운드로 집계 (이동은 그대로 진행)
+  function handleTrackClick(e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var a = t.closest('a.btn-primary');
+    if (!a || !$list.contains(a)) return;
+    var card = a.closest('.card');
+    if (!card) return;
+    trackProductClick(card.getAttribute('data-no'));
+  }
+
+  $list.addEventListener('click', handleTrackClick, false);
+  $list.addEventListener('auxclick', function (e) {
+    if (e.button === 1) handleTrackClick(e);
+  }, false);
 
   function applyInitialHash() {
     var h = decodeURIComponent((location.hash || '').replace(/^#/, '')).trim();
