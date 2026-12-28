@@ -16,7 +16,7 @@
 | `app.js` | `products.json` 로드 · 실시간 검색 · 카테고리 필터 · 조용한 클릭 집계 |
 | `products.json` | **상품 데이터 (이 파일만 고치면 됩니다)** |
 | `stats.html` / `stats.css` / `stats.js` | 비공개 클릭 통계 페이지 (`noindex, nofollow`, 메인에 링크 없음) |
-| `thumbs/` | 카드 좌측 64×64 썸네일 (`01.jpg`~`11.jpg`, 160×160 정사각형 JPEG) |
+| `thumbs/` | 카드 좌측 64×64 썸네일 (`01.jpg`~`12.jpg`, 160×160 정사각형 JPEG) |
 | `favicon.ico` / `favicon-48x48.png` / `apple-touch-icon.png` | 로고(`logo.png`) 기반 파비콘 (16·32·48 ICO / 48 PNG / 180 애플 터치) |
 | `logo.png` | 채널 프로필 로고 (페이지 상단 표시) |
 | `og.png` | 카카오톡·SNS 공유 미리보기 이미지 (1200×630) |
